@@ -1,0 +1,112 @@
+[gd_scene load_steps=15 format=3 uid="uid://bw5ayjxrymqxc"]
+
+[ext_resource type="Script" uid="uid://dtplcj51tbqcu" path="res://scripts/zombie.gd" id="1_380rk"]
+[ext_resource type="Texture2D" uid="uid://877lip0uffgn" path="res://assets/sprites/character-zombies.webp" id="2_bm1x6"]
+[ext_resource type="AudioStream" uid="uid://bfburiel6boyu" path="res://assets/audio/zombies/new_zombie_audios.tres" id="3_bm1x6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ey2ff"]
+atlas = ExtResource("2_bm1x6")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0iolh"]
+atlas = ExtResource("2_bm1x6")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g6iq2"]
+atlas = ExtResource("2_bm1x6")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ff57c"]
+atlas = ExtResource("2_bm1x6")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjyep"]
+atlas = ExtResource("2_bm1x6")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gan07"]
+atlas = ExtResource("2_bm1x6")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_380rk"]
+atlas = ExtResource("2_bm1x6")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bm1x6"]
+atlas = ExtResource("2_bm1x6")
+region = Rect2(16, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xmsq5"]
+atlas = ExtResource("2_bm1x6")
+region = Rect2(32, 48, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4iq5t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ey2ff")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0iolh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g6iq2")
+}],
+"loop": true,
+"name": &"character_zombie_base",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ff57c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wjyep")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gan07")
+}],
+"loop": true,
+"name": &"character_zombie_fast",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_380rk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bm1x6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xmsq5")
+}],
+"loop": true,
+"name": &"character_zombie_fat",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4iq5t"]
+size = Vector2(12, 15)
+
+[node name="Zombie" type="Area2D" groups=["zombies"]]
+z_index = 2
+priority = 1
+script = ExtResource("1_380rk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+texture_repeat = 1
+sprite_frames = SubResource("SpriteFrames_4iq5t")
+animation = &"character_zombie_fast"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_4iq5t")
+
+[node name="AudioStreamer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_bm1x6")
+volume_db = -0.05
+autoplay = true
+bus = &"SFX"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

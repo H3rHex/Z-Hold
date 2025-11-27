@@ -1,0 +1,98 @@
+[gd_scene load_steps=8 format=3 uid="uid://bjq1p5p8xrfwp"]
+
+[ext_resource type="Script" uid="uid://ci685aquvryq8" path="res://scripts/power_up.gd" id="1_dbqqp"]
+[ext_resource type="Texture2D" uid="uid://cas35v4h24hpp" path="res://assets/sprites/power-up-zshield.webp" id="1_lqia0"]
+
+[sub_resource type="Animation" id="Animation_72eyc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_dl03j"]
+resource_name = "power_up"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2.0333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -1), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_dbqqp"]
+resource_name = "power_up_disappear"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.49803922)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fywqu"]
+_data = {
+&"RESET": SubResource("Animation_72eyc"),
+&"power_up": SubResource("Animation_dl03j"),
+&"power_up_disappear": SubResource("Animation_dbqqp")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dbqqp"]
+size = Vector2(17.333334, 18.5)
+
+[node name="PowerUpLive" type="Area2D"]
+z_index = 1
+scale = Vector2(0.8, 0.8)
+script = ExtResource("1_dbqqp")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_lqia0")
+hframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_fywqu")
+}
+speed_scale = 2.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_dbqqp")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

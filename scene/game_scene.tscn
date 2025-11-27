@@ -1,0 +1,301 @@
+[gd_scene load_steps=19 format=4 uid="uid://j653b51u0m57"]
+
+[ext_resource type="Script" uid="uid://d3m11ike03quo" path="res://scripts/zombie_factory.gd" id="1_4wnd8"]
+[ext_resource type="Texture2D" uid="uid://dnol1a4qtkv4" path="res://assets/sprites/map-tileset.webp" id="1_fb1ex"]
+[ext_resource type="Script" uid="uid://bna443kwidrmb" path="res://scripts/managers/game_scene_manager.gd" id="1_qvu5t"]
+[ext_resource type="Script" uid="uid://sc2y8ecjbg6j" path="res://scripts/playArea.gd" id="1_ry1uq"]
+[ext_resource type="PackedScene" uid="uid://bhy11txbv0vih" path="res://nodes/Player.tscn" id="1_wgwml"]
+[ext_resource type="Script" uid="uid://duhonujteusht" path="res://scripts/power_up_factory.gd" id="5_c8mr4"]
+[ext_resource type="Texture2D" uid="uid://clevjkmlalnu2" path="res://assets/ui/ui-live.webp" id="5_x5n27"]
+[ext_resource type="FontFile" uid="uid://dtv1hpsneoqi0" path="res://assets/ui/bulletinV1.ttf" id="6_jsie2"]
+[ext_resource type="AudioStream" uid="uid://duvfavdc52lr7" path="res://assets/audio/background_audio_game.mp3" id="8_juocg"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_fb1ex"]
+blend_mode = 4
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f3g3v"]
+texture = ExtResource("1_fb1ex")
+0:0/0 = 0
+0:0/0/material = SubResource("CanvasItemMaterial_fb1ex")
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_ry1uq"]
+sources/0 = SubResource("TileSetAtlasSource_f3g3v")
+
+[sub_resource type="LabelSettings" id="LabelSettings_pi0uh"]
+font = ExtResource("6_jsie2")
+font_size = 14
+font_color = Color(0.69919544, 2.0816549e-06, 6.738305e-07, 1)
+outline_color = Color(0.39748234, 5.5350364e-07, 1.6845763e-07, 1)
+shadow_color = Color(0.14406255, 0.14406255, 0.14406255, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_qvu5t"]
+font = ExtResource("6_jsie2")
+font_size = 20
+
+[sub_resource type="Animation" id="Animation_pi0uh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.4641216, 1.3824645)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(4.000061, 137.99998)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_qvu5t"]
+resource_name = "ui_heart_hit"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1.4, 1.321), Vector2(1.6, 1.51), Vector2(1.4, 1.321)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(4.000061, 137.99998), Vector2(5, 137), Vector2(4, 138)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.06666667, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.45840502, 0.45840508, 0.45840502, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hrphr"]
+_data = {
+&"RESET": SubResource("Animation_pi0uh"),
+&"ui_heart_hit": SubResource("Animation_qvu5t")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_jsie2"]
+font = ExtResource("6_jsie2")
+font_size = 60
+
+[node name="main_scene" type="Node2D"]
+scale = Vector2(4, 4)
+script = ExtResource("1_qvu5t")
+
+[node name="Map" type="TileMapLayer" parent="."]
+texture_filter = 1
+texture_repeat = 2
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAABAAAAAFACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAANAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAPAAAAAAABAAAAAAAQAAAAAAAFAAAAAAARAAAAAAAFAAAAAAARAAEAAAAFAAAAAAARAAIAAAAAAAAAAAARAAMAAAAAAAAAAAARAAQAAAACAAAAAAARAAUAAAAAAAAAAAARAAYAAAAAAAAAAAARAAcAAAAAAAAAAAARAAgAAAAAAAAAAAARAAkAAAAFAAAAAAAAAAEAAAAAAAAAAAABAAIAAAAEAAAAAAACAAIAAAAAAAAAAAADAAIAAAACAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAAEAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAAAAAAAAAAIAAIAAAAAAAAAAAAJAAIAAAAAAAAAAAAKAAIAAAAAAAAAAAALAAIAAAAAAAAAAAAMAAIAAAAAAAAAAAANAAIAAAAAAAAAAAAOAAIAAAAAAAAAAAAPAAIAAAAEAAAAAAAPAAEAAAAAAAAAAAAQAAEAAAAFAAAAAAAOAAEAAAABAAAAAAANAAEAAAACAAAAAAAMAAEAAAAAAAAAAAALAAEAAAAAAAAAAAAKAAEAAAAEAAAAAAAJAAEAAAAAAAAAAAAIAAEAAAACAAAAAAAHAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAFAAEAAAAFAAAAAAAEAAEAAAAAAAAAAAADAAEAAAAAAAAAAAACAAEAAAABAAAAAAABAAEAAAAAAAAAAAABAAMAAAAFAAAAAAAAAAMAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAADAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAkAAAAFAAAAAAABAAkAAAABAAAAAAACAAkAAAADAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAABAAEAAEAGAAkAAAAGAAAAAAAHAAkAAAAGAAAAAAAIAAkAAAAGAAAAAAAJAAkAAAAGAAAAAAAKAAkAAAAGAAAAAAALAAkAAAAHAAAAAAAMAAkAAAAFAAEAAFANAAkAAAAAAAAAAAAOAAkAAAAAAAAAAAAPAAkAAAAAAAAAAAAQAAkAAAAAAAAAAAAQAAgAAAAAAAAAAAAQAAcAAAABAAAAAAAQAAYAAAAEAAAAAAAQAAUAAAAAAAAAAAAQAAQAAAACAAAAADAQAAMAAAABAAAAAAAQAAIAAAAAAAAAAAAPAAcAAAAFAAAAAAAOAAcAAAAFAAAAAAANAAcAAAAAAAAAAAAMAAcAAAAFAAEAAFALAAcAAAAGAAAAAAAKAAcAAAAHAAAAAAAJAAcAAAAGAAAAAAAIAAcAAAAGAAAAAAAHAAcAAAAGAAAAAAAGAAcAAAAGAAAAAAAGAAYAAAABAAEAAAAFAAYAAAAHAAEAAGAEAAYAAAABAAAAAAADAAYAAAAAAAAAAAACAAYAAAAAAAAAAAABAAYAAAACAAAAAAABAAcAAAAAAAAAAAABAAgAAAABAAAAACACAAgAAAADAAAAAAADAAgAAAAAAAAAAAAEAAgAAAACAAAAAAAFAAgAAAABAAEAAEAGAAgAAAAHAAAAAAAHAAgAAAAGAAAAAAAIAAgAAAAGAAAAAAAJAAgAAAAGAAAAAAAKAAgAAAAGAAAAAAALAAgAAAAGAAAAAAAMAAgAAAAFAAEAAFANAAgAAAACAAAAAAAOAAgAAAAFAAAAAAAPAAgAAAAFAAAAAAAFAAcAAAABAAEAAEAEAAcAAAAAAAAAAAADAAcAAAACAAAAADACAAcAAAABAAAAAAACAAUAAAAAAAAAAAACAAQAAAAFAAAAAAACAAMAAAAFAAAAAAABAAQAAAAFAAAAAAABAAUAAAAAAAAAAAADAAUAAAAEAAAAAAADAAQAAAAAAAAAAAADAAMAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAQAAAADAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAAAAAAAAAAFAAQAAAAAAAAAAAAFAAMAAAABAAAAADAGAAMAAAAAAAAAAAAGAAQAAAAAAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAAAAAAAAAAHAAQAAAABAAAAAAAHAAMAAAAEAAAAAAAHAAYAAAACAAEAAAAIAAUAAAAAAAAAAAAIAAYAAAADAAEAAAAIAAQAAAAAAAAAAAAIAAMAAAABAAAAAAAJAAYAAAAEAAEAAAAJAAUAAAAAAAAAAAAJAAQAAAACAAAAAAAJAAMAAAAAAAAAAAAKAAYAAAAFAAEAAAAKAAUAAAAAAAAAAAAKAAQAAAAAAAAAAAAKAAMAAAAAAAAAAAALAAQAAAAAAAAAAAALAAMAAAADAAAAAAALAAUAAAADAAAAAAALAAYAAAABAAEAAAAMAAQAAAABAAAAAAAMAAMAAAAAAAAAAAAMAAYAAAAGAAEAAAAMAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAUAAAAAAAAAAAANAAQAAAAAAAAAAAAOAAQAAAABAAAAAAAOAAYAAAAAAAAAAAAOAAUAAAAEAAAAAAAPAAQAAAAAAAAAAAAPAAMAAAAAAAAAAAAPAAUAAAADAAAAAAAPAAYAAAAAAAAAAAANAAMAAAAEAAAAAAAOAAMAAAAAAAAAAAAAAAoAAAAAAAAAABABAAoAAAAAAAAAABACAAoAAAAAAAAAABADAAoAAAAAAAAAABAEAAoAAAAAAAAAABAFAAoAAAABAAEAAEAGAAoAAAAGAAAAAAAHAAoAAAAGAAAAAAAIAAoAAAAGAAAAAAAJAAoAAAAGAAAAAAAKAAoAAAAGAAAAAAALAAoAAAAGAAAAAAAMAAoAAAAFAAEAAFANAAoAAAAAAAAAABAOAAoAAAAAAAAAABAPAAoAAAAAAAAAABAQAAoAAAAAAAAAABARAAoAAAAAAAAAABASAAoAAAAAAAAAABASAAkAAAAAAAAAABASAAgAAAAAAAAAABASAAcAAAAAAAAAABASAAYAAAAAAAAAABASAAUAAAAAAAAAABASAAQAAAAAAAAAABASAAMAAAAAAAAAABASAAIAAAAAAAAAABASAAEAAAAAAAAAABASAAAAAAAAAAAAABASAP//AAAAAAAAABARAP//AAAAAAAAABAQAP//AAAAAAAAABAPAP//AAAAAAAAABAOAP//AAAAAAAAABANAP//AAAAAAAAABAMAP//AAAAAAAAABALAP//AAAAAAAAABAKAP//AAAAAAAAABAJAP//AAAAAAAAABAIAP//AAAAAAAAABAHAP//AAAAAAAAABAGAP//AAAAAAAAABAFAP//AAAAAAAAABD/////AAAAAAAAABD//wAAAAAAAAAAABD//wEAAAAAAAAAABD//wIAAAAAAAAAABAAAP//AAAAAAAAABABAP//AAAAAAAAABACAP//AAAAAAAAABADAP//AAAAAAAAABAEAP//AAAAAAAAABD//wMAAAAAAAAAABD//wQAAAAAAAAAABD//wUAAAAAAAAAABD//wYAAAAAAAAAABD//wcAAAAAAAAAABD//wgAAAAAAAAAABD//wkAAAAAAAAAABD//woAAAAAAAAAABA=")
+tile_set = SubResource("TileSet_ry1uq")
+
+[node name="Player" parent="." node_paths=PackedStringArray("ui_live_image_animation_player", "ui_live_value") groups=["game_listeners", "player"] instance=ExtResource("1_wgwml")]
+z_index = 2
+position = Vector2(149.75, 135)
+ui_live_image_animation_player = NodePath("../UI-UX/LiveImage/LiveAnimationPlayer")
+ui_live_value = NodePath("../UI-UX/LiveImage/LiveValue")
+
+[node name="PlayArea" type="Node2D" parent="." groups=["game_listeners"]]
+z_index = 2
+script = ExtResource("1_ry1uq")
+debug_mode = true
+
+[node name="PowerUpFactory" type="Node2D" parent="."]
+position = Vector2(181.25, 98.5)
+script = ExtResource("5_c8mr4")
+
+[node name="ZombieFactory" type="Node2D" parent="." groups=["game_listeners"]]
+script = ExtResource("1_4wnd8")
+margin = 250.0
+max_health_multiplier = 1.0
+ZOMBIE_TYPES = {
+"character_zombie_base": {
+"max_simultaneous": 999,
+"stats": {
+"damage": 40,
+"health": 100,
+"move_speed": 200.0
+},
+"weight": 1.0
+},
+"character_zombie_fast": {
+"max_simultaneous": 50,
+"stats": {
+"damage": 20,
+"health": 25,
+"move_speed": 300.0
+},
+"weight": 0.7
+},
+"character_zombie_fat": {
+"max_simultaneous": 70,
+"stats": {
+"damage": 80,
+"health": 200,
+"move_speed": 100.0
+},
+"weight": 0.4
+}
+}
+
+[node name="Timer" type="Timer" parent="ZombieFactory"]
+wait_time = 5.0
+
+[node name="Camera2D" type="Camera2D" parent="."]
+anchor_mode = 0
+
+[node name="UI-UX" type="Control" parent="."]
+z_index = 10
+layout_mode = 3
+anchors_preset = 0
+offset_right = 290.75
+offset_bottom = 25.5
+metadata/_edit_use_anchors_ = true
+
+[node name="GameTimer" type="Label" parent="UI-UX"]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -48.5
+offset_right = 48.5
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "00M:00S:00MS"
+label_settings = SubResource("LabelSettings_pi0uh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LiveImage" type="TextureRect" parent="UI-UX"]
+z_index = 10
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.924
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -264.65295
+offset_top = 137.99998
+offset_right = -270.7499
+offset_bottom = 128.49998
+grow_horizontal = 0
+scale = Vector2(1.4641216, 1.3824645)
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = ExtResource("5_x5n27")
+metadata/_edit_use_anchors_ = true
+
+[node name="LiveValue" type="Label" parent="UI-UX/LiveImage"]
+z_index = 1
+layout_mode = 0
+offset_left = 2.04901
+offset_top = 3.7975657
+offset_right = 65.04901
+offset_bottom = 31.797565
+scale = Vector2(0.20394099, 0.20994945)
+text = "200"
+label_settings = SubResource("LabelSettings_qvu5t")
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="LiveAnimationPlayer" type="AnimationPlayer" parent="UI-UX/LiveImage"]
+libraries = {
+&"": SubResource("AnimationLibrary_hrphr")
+}
+speed_scale = 10.0
+
+[node name="StartWait" type="ColorRect" parent="UI-UX"]
+visible = false
+z_index = 50
+layout_mode = 0
+offset_left = -21.25
+offset_top = -16.5
+offset_right = 302.75
+offset_bottom = 184.75
+color = Color(0.025840001, 0.025840001, 0.025840001, 0.56200004)
+
+[node name="StartLabel" type="Label" parent="UI-UX/StartWait"]
+z_index = 12
+layout_mode = 0
+offset_left = 63.25
+offset_top = 7.0
+offset_right = 272.0
+offset_bottom = 144.0
+text = "3"
+label_settings = SubResource("LabelSettings_jsie2")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Timer" type="Timer" parent="UI-UX/StartWait/StartLabel"]
+autostart = true
+
+[node name="BackgroundStreamer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_juocg")
+attenuation = 1.4142138
+bus = &"Music"
+parameters/looping = true
+
+[connection signal="player_die" from="Player" to="." method="_on_player_player_die"]
+[connection signal="timeout" from="ZombieFactory/Timer" to="ZombieFactory" method="_on_timer_timeout"]
+[connection signal="timeout" from="UI-UX/StartWait/StartLabel/Timer" to="." method="_on_timer_timeout"]

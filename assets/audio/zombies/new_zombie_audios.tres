@@ -1,0 +1,15 @@
+[gd_resource type="AudioStreamRandomizer" load_steps=6 format=3 uid="uid://bfburiel6boyu"]
+
+[ext_resource type="AudioStream" uid="uid://fed0r2klwf4o" path="res://assets/audio/zombies/zombie-1.wav" id="1_w06j8"]
+[ext_resource type="AudioStream" uid="uid://hycis1iyaol3" path="res://assets/audio/zombies/zombie-2.wav" id="2_a6ru1"]
+[ext_resource type="AudioStream" uid="uid://db6fkbfxocvl6" path="res://assets/audio/zombies/zombie-3.wav" id="3_vg3gk"]
+[ext_resource type="AudioStream" uid="uid://ct76wuc3ti8ec" path="res://assets/audio/zombies/zombie-4.wav" id="4_ntd4d"]
+[ext_resource type="AudioStream" uid="uid://oqpyl0o2k7ws" path="res://assets/audio/zombies/zombie-5.wav" id="5_x1yok"]
+
+[resource]
+streams_count = 5
+stream_0/stream = ExtResource("1_w06j8")
+stream_1/stream = ExtResource("2_a6ru1")
+stream_2/stream = ExtResource("3_vg3gk")
+stream_3/stream = ExtResource("4_ntd4d")
+stream_4/stream = ExtResource("5_x1yok")
